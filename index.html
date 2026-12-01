@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名札生成機能 モック一式｜itowa</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="assets/biz.css" rel="stylesheet">
+<link href="assets/font.css" rel="stylesheet">
+<link href="assets/fuda.css" rel="stylesheet">
+<style>
+  body{background:#f6f4ef}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  header.top{border-bottom:2px solid var(--ink);padding:30px 0 16px;margin-bottom:24px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:0 0 7px;
+    font-family:ui-monospace,monospace;text-transform:uppercase}
+  h1{font-size:26px;margin:0 0 8px;font-weight:700;letter-spacing:.03em}
+  .lede{color:var(--muted);font-size:13.5px;margin:0;max-width:62ch;line-height:1.85}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:22px 0}
+  .pg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .pg:hover{border-color:var(--active);box-shadow:0 4px 18px rgba(37,99,235,.10)}
+  .pg .no{font-family:ui-monospace,monospace;font-size:11px;color:var(--active);letter-spacing:.1em}
+  .pg h2{font-size:17px;margin:4px 0 7px;font-weight:700}
+  .pg p{font-size:12.5px;color:var(--muted);line-height:1.8;margin:0 0 12px;flex:1}
+  .pg .who{font-size:11.5px;background:#f3f4f6;color:#4b5563;border-radius:999px;
+    padding:3px 10px;align-self:flex-start}
+  .samples{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px}
+  .samples figure{margin:0;text-align:center}
+  .samples figcaption{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  h3{font-size:15px;margin:30px 0 8px;font-weight:700}
+  ul{margin:0 0 14px;padding-left:1.3em;font-size:13px;color:#374151;line-height:1.9}
+  code{font-family:ui-monospace,monospace;font-size:12px;background:#f3f4f6;
+    border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">itowa / 名札生成機能</p>
+    <h1>名札生成機能　モック一式</h1>
+    <p class="lede">葬儀社向けの汎用版としてつくった、動く画面のモックです。
+      名札の寸法と組み方は、標準仕様と、標準の名札パターン表70種の実測から起こしています。
+      ダミーデータはそのパターン表70種をそのまま使っています。保存はされません。</p>
+  </header>
+
+  <div class="cards">
+    <a class="pg" href="order.html">
+      <span class="no">01</span>
+      <h2>お供えを贈る</h2>
+      <p>ご親族・ご関係者がスマートフォンから注文する画面です。商品を選び、お名札を入力すると、その場で刷り上がりが出ます。</p>
+      <span class="who">お客様がお使いになる画面</span>
+    </a>
+    <a class="pg" href="orders.html">
+      <span class="no">02</span>
+      <h2>注文管理</h2>
+      <p>Web・電話・FAX のすべての注文が集まる一覧です。名札をまとめて選んで、札の種類ごとにPDFへ書き出せます。</p>
+      <span class="who">葬儀社様がお使いになる画面</span>
+    </a>
+    <a class="pg" href="name-tag.html">
+      <span class="no">03</span>
+      <h2>名札作成</h2>
+      <p>名札を1枚ずつ組む画面です。名義の入力、札ごとの微調整（±5段階）、PDF出力までを行います。</p>
+      <span class="who">葬儀社様がお使いになる画面</span>
+    </a>
+  </div>
+
+  <div class="samples" id="samples"></div>
+
+  <h3>名札の寸法（標準仕様より）</h3>
+  <div class="tblwrap" style="background:#fff">
+    <table style="min-width:520px">
+      <thead><tr><th>札の種類</th><th>たて × よこ</th><th>縦横比</th><th>上下の余白</th><th>使用頻度</th></tr></thead>
+      <tbody>
+        <tr><td>生花札</td><td>450 × 150 mm</td><td>3.00</td><td>50 / 50 mm</td><td>いちばん多く使う</td></tr>
+        <tr><td>芳名札</td><td>340 × 100 mm</td><td>3.40</td><td>25 / 25 mm</td><td>多く使う</td></tr>
+        <tr><td>スロープ・枕札</td><td>240 × 90 mm</td><td>2.67</td><td>16 / 16 mm</td><td>多く使う</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>PDFの出し方</h3>
+  <ul>
+    <li>名札のPDFは<b>札の種類ごとに分かれて</b>出ます。生花札・芳名札・スロープ／枕札の3ファイルです。</li>
+    <li>ページの大きさは<b>札の実寸</b>です（生花札なら 450×150mm）。用紙を入れ替えながらまとめて刷れます。</li>
+    <li>注文管理からは選択した注文をまとめて、名札作成からは選択した名札をまとめて出せます。</li>
+  </ul>
+
+  <h3>値を微調整して差し替えるとき</h3>
+  <ul>
+    <li>組み方の値は <code>assets/fuda.js</code> の <code>MEAS</code> にまとまっています。ここを書き換えれば<b>3画面すべてに反映</b>されます。</li>
+    <li>名義・葬家・商品のダミーは <code>assets/data.js</code> です。</li>
+    <li>メニューは <code>assets/nav.js</code>、配色は <code>assets/biz.css</code> と <code>assets/app.css</code> です。</li>
+    <li>いずれも HTML は触らずに差し替えられます。詳しくは同梱の <code>README.md</code> をご覧ください。</li>
+  </ul>
+</div>
+
+<script src="assets/fuda.js"></script>
+<script src="assets/data.js"></script>
+<script>
+/* 代表的な3枚を、札の比率どおりに並べて見せる */
+const picks=[{no:1,fmt:'seika'},{no:23,fmt:'seika'},{no:11,fmt:'houmei'},{no:40,fmt:'slope'}];
+document.getElementById('samples').innerHTML=picks.map(p=>{
+  const pat=DATA.PATTERNS.find(x=>x.no===p.no);
+  const label=Object.assign({adj:{}},pat.f,{fmt:p.fmt});
+  const fm=FUDA.FORMATS[p.fmt], g=FUDA.geom(label);
+  return `<figure>${FUDA.html(label,230)}
+    <figcaption>パターン#${String(p.no).padStart(3,'0')}<br>${fm.name}　${g.Kmain.toFixed(0)}mm</figcaption></figure>`;
+}).join('');
+</script>
+</body>
+</html>

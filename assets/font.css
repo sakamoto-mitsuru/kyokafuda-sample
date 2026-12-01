@@ -1,0 +1,33 @@
+/* ============================================================
+   assets/font.css — 名札の書体（★ここだけを差し替えます）
+   ------------------------------------------------------------
+   名札に刷る文字の書体は、このファイル1枚で決まります。
+   3画面とPDFの書き出しが、すべてここを見ています。
+
+   いま入っているのは モリサワ「A P-OTF 楷書MCBK1 ProN B」です。
+   フォントファイルは assets/fonts/ に、納品された OTF のまま置いています。
+   woff2 などの別の形式には変換しないでください（契約上、形式の変換ができません）。
+
+   ★ このモック一式は、itowa が管理するサーバーにだけ置いてください。
+     GitHub Pages などの外部の公開場所に置いたり、zip のまま社外へ
+     渡したりすると、フォントの配布にあたります。
+
+   字面率は代用書体（Yuji Syuku）とほぼ同じため、
+   assets/fuda.js の MEAS.face は 1.005 にしています。
+   版数   2026-12-02  v2（モリサワ楷書MCBK1）
+   ============================================================ */
+
+@font-face{
+  font-family:'Kaisho MCBK1';
+  /* 書体をインストール済みのPCでは、端末の書体を先に使います */
+  src: local('A P-OTF 楷書MCBK1 ProN B'),
+       local('A P-OTF Kaisho MCBK1 ProN B'),
+       local('PKaishoMCBK1ProN-Bold'),
+       url('fonts/AP-OTF-KaishoMCBK1ProN-Bold.otf') format('opentype');
+  font-weight:normal; font-style:normal; font-display:block;
+}
+
+:root{
+  --fuda-font: 'Kaisho MCBK1','Yu Mincho','Hiragino Mincho ProN',serif;
+  --fuda-font-name: 'モリサワ 楷書MCBK1';
+}
